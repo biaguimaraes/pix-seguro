@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Bradesco Banking Theme */
+    --background: 0 0% 98%;
+    --foreground: 210 24% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 24% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 24% 16%;
+
+    /* Bradesco Red Primary */
+    --primary: 0 84% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Bradesco Secondary Colors */
+    --secondary: 210 17% 95%;
+    --secondary-foreground: 210 24% 16%;
+    --muted: 210 17% 95%;
+    --muted-foreground: 210 12% 47%;
+    --accent: 210 17% 95%;
+    --accent-foreground: 210 24% 16%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Banking UI */
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 0 84% 45%;
+    --radius: 0.5rem;
+
+    /* Bradesco Specific */
+    --bradesco-red: 0 84% 45%;
+    --bradesco-dark-red: 0 84% 35%;
+    --bradesco-light-red: 0 84% 95%;
+    --bradesco-gray: 210 12% 47%;
+    --bradesco-light-gray: 210 17% 95%;
+    --bradesco-dark-gray: 210 24% 16%;
+    --bradesco-blue: 210 100% 45%;
+    --bradesco-green: 142 76% 36%;
+    --bradesco-orange: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 210 24% 10%;
+    --foreground: 0 0% 95%;
+    --card: 210 24% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 210 24% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 24% 16%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 210 24% 16%;
+    --muted-foreground: 210 12% 65%;
+    --accent: 210 24% 16%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 24% 20%;
+    --input: 210 24% 20%;
+    --ring: 0 84% 55%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Banking Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Bradesco Banking Components */
+  .bradesco-gradient {
+    @apply bg-gradient-to-r from-red-600 to-red-700;
+  }
+
+  .bradesco-card {
+    @apply rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md;
+  }
+
+  .bradesco-button-primary {
+    @apply rounded-lg bg-red-600 px-6 py-3 font-medium text-white transition-colors hover:bg-red-700;
+  }
+
+  .bradesco-button-secondary {
+    @apply rounded-lg bg-gray-100 px-6 py-3 font-medium text-gray-900 transition-colors hover:bg-gray-200;
+  }
+
+  /* PIX Components */
+  .pix-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600;
+  }
+
+  .pix-card {
+    @apply rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-6;
+  }
+
+  .pix-button {
+    @apply rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700;
+  }
+
+  /* Security & Status Badges */
+  .security-badge {
+    @apply inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800;
+  }
+
+  .status-badge-success {
+    @apply inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800;
+  }
+
+  .status-badge-warning {
+    @apply inline-flex items-center rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-800;
+  }
+
+  .status-badge-danger {
+    @apply inline-flex items-center rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800;
+  }
+
+  /* Risk Level Indicators */
+  .risk-high {
+    @apply rounded-lg border-red-200 bg-red-50 px-3 py-2 text-red-800;
+  }
+
+  .risk-medium {
+    @apply rounded-lg border-yellow-200 bg-yellow-50 px-3 py-2 text-yellow-800;
+  }
+
+  .risk-low {
+    @apply rounded-lg border-green-200 bg-green-50 px-3 py-2 text-green-800;
+  }
+
+  /* Banking Layout */
+  .banking-sidebar {
+    @apply border-r border-gray-200 bg-white shadow-sm;
+  }
+
+  .banking-header {
+    @apply border-b border-gray-200 bg-white shadow-sm;
+  }
+
+  .banking-main {
+    @apply min-h-screen bg-gray-50;
+  }
+
+  /* Transaction Cards */
+  .transaction-card {
+    @apply rounded-lg border border-gray-200 bg-white p-4 transition-shadow hover:shadow-md;
+  }
+
+  .transaction-amount-positive {
+    @apply font-semibold text-green-600;
+  }
+
+  .transaction-amount-negative {
+    @apply font-semibold text-red-600;
+  }
+
+  /* Form Styles */
+  .banking-input {
+    @apply w-full rounded-lg border border-gray-300 px-4 py-3 transition-colors focus:border-red-500 focus:ring-2 focus:ring-red-500;
+  }
+
+  .banking-select {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-red-500 focus:ring-2 focus:ring-red-500;
+  }
+
+  /* Loading States */
+  .loading-skeleton {
+    @apply animate-pulse rounded bg-gray-200;
+  }
+
+  /* Mobile Responsive */
+  .mobile-menu-overlay {
+    @apply fixed inset-0 z-40 bg-black bg-opacity-50 md:hidden;
+  }
+}
